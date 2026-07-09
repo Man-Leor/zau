@@ -1,11 +1,8 @@
 services:
   - type: web
     name: zaura-homes
-    runtime: image
+    env: docker
     region: oregon
     plan: free
     dockerfilePath: ./Dockerfile
     healthCheckPath: /
-    envVars:
-      - key: APP_ENV
-        value: production
