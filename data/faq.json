@@ -1,0 +1,12 @@
+[
+  {"id":1,"question":"How do I make a booking?","answer":"Simply select your preferred destination, choose your apartment, select your dates, and complete the booking process. A 30% deposit is required to confirm your reservation. You can also contact us via WhatsApp for personalized assistance."},
+  {"id":2,"question":"What is the check-in/check-out policy?","answer":"Check-in is from 2:00 PM and check-out is by 11:00 AM. Early check-in and late check-out can be arranged subject to availability. Please inform us at least 24 hours in advance."},
+  {"id":3,"question":"Is airport transfer included?","answer":"Airport transfers are available at an additional cost. We arrange luxury vehicle transfers with professional drivers. This can be added as an extra during the booking process."},
+  {"id":4,"question":"What amenities do you provide?","answer":"All apartments are fully furnished with premium amenities including high-speed WiFi, air conditioning, fully equipped kitchens, luxury linens, and smart TVs. Specific amenities vary by property."},
+  {"id":5,"question":"Can I cancel or modify my booking?","answer":"We offer free cancellation up to 14 days before check-in. Cancellations within 14 days are subject to a 50% charge. Modifications are subject to availability."},
+  {"id":6,"question":"Is the deposit refundable?","answer":"The security deposit is fully refundable within 7 days of check-out, provided no damage has occurred. The booking deposit becomes non-refundable within 14 days of arrival."},
+  {"id":7,"question":"Do you offer long-term stays?","answer":"Yes, we welcome extended stays and offer discounted rates for bookings of 14 nights or more. Please contact us directly for long-term stay pricing."},
+  {"id":8,"question":"How do I get assistance during my stay?","answer":"We offer 24/7 concierge support via WhatsApp, phone, or in-app chat. Our team is always just a message away for any assistance you need."},
+  {"id":9,"question":"Are your apartments suitable for families?","answer":"Absolutely. Many apartments are family-friendly. We can provide baby cots, high chairs, and other equipment upon request."},
+  {"id":10,"question":"What COVID-19 safety measures do you have?","answer":"We follow enhanced cleaning protocols including professional disinfection between stays, contactless check-in, and hospital-grade sanitizers."}
+]

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: zaura-homes
+    runtime: php
+    region: oregon
+    plan: free
+    buildCommand: true
+    startCommand: php -S 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: APP_ENV
+        value: production

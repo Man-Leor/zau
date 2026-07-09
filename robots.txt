@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Sitemap: https://zaurahomes.com/sitemap.xml
+
+# Admin
+Disallow: /admin.php
+
+# Auth pages
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /dashboard.php
