@@ -65,14 +65,8 @@ ul{list-style:none}
 /* =============================================
    LOADING SCREEN
    ============================================= */
-.loading-screen{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--primary);transition:opacity 0.8s ease,visibility 0.8s ease}
-.loading-screen.hidden{opacity:0;visibility:hidden}
-.loading-content{text-align:center}
-.loading-logo{font-family:'Playfair Display',serif;font-size:3rem;letter-spacing:0.1em;color:var(--white)}@media(min-width:768px){.loading-logo{font-size:4rem}}
-.loading-logo span{font-size:0.625rem;letter-spacing:0.25em;color:var(--gold);margin-left:0.25rem;display:block;margin-top:0.25rem}@media(min-width:768px){.loading-logo span{display:inline;margin-top:0}}
-.loading-bar{width:64px;height:3px;background:rgba(214,181,106,0.2);margin:2rem auto 0;border-radius:4px;overflow:hidden}
-.loading-bar-inner{height:100%;width:40%;background:var(--gold);border-radius:4px;animation:loadingSlide 1.2s ease-in-out infinite}
-@keyframes loadingSlide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+body{animation:fadeIn 0.4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 
 /* =============================================
    CURSOR GLOW

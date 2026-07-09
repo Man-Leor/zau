@@ -1,6 +1,8 @@
-<?php header('Cache-Control: public, max-age=0, must-revalidate'); ?>
-<?php $page_title = 'ZAURA Homes — Luxury Serviced Apartments'; ?>
-<?php include 'partials/header.php'; ?>
+<?php
+$apartmentsData = json_decode(file_get_contents('data/apartments.json'), true);
+$page_title = 'ZAURA Homes — Luxury Serviced Apartments';
+include 'partials/header.php';
+?>
 
 <!-- Hero Section -->
 <section class="hero" id="hero">
@@ -93,8 +95,7 @@
     </div>
     <div class="featured-grid" id="featuredGrid">
       <?php
-      $data = json_decode(file_get_contents('data/apartments.json'), true);
-      $featured = array_filter($data, fn($a) => $a['featured']);
+      $featured = array_filter($apartmentsData, fn($a) => $a['featured']);
       foreach ($featured as $i => $apt):
         $delays = ['100','200','300','400'];
       ?>
@@ -278,20 +279,21 @@
   </div>
 </section>
 <script>
+var APARTMENTS_DATA = <?= json_encode($apartmentsData) ?>;
 document.addEventListener('DOMContentLoaded', function() {
   var map = L.map('leafletMap', { zoomControl: true }).setView([-6.4, 39.3], 9);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 18
   }).addTo(map);
-  var apartments = <?= json_encode(json_decode(file_get_contents('data/apartments.json'))) ?>;
+  var apartments = <?= json_encode($apartmentsData) ?>;
   var goldIcon = L.divIcon({
     html: '<div style="width:16px;height:16px;border-radius:50%;background:#D6B56A;box-shadow:0 0 0 6px rgba(214,181,106,0.2),0 0 20px rgba(214,181,106,0.3)"></div>',
     iconSize: [16, 16],
     iconAnchor: [8, 8],
     className: ''
   });
-  apartments.forEach(function(a) {
+  APARTMENTS_DATA.forEach(function(a) {
     var m = L.marker([a.latitude, a.longitude], { icon: goldIcon }).addTo(map);
     m.bindPopup('<div style="font-family:Inter,sans-serif;font-size:0.875rem"><strong style="font-family:\'Playfair Display\',serif;font-size:1rem;color:#0F4B46">' + a.name + '</strong><br><span style="color:#6B7280">' + a.location + '</span><br><span style="color:#D6B56A;font-weight:500">$' + a.pricePerNight + '/night</span></div>');
   });

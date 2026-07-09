@@ -25,51 +25,22 @@
   var heroRating = $('heroRating');
   var heroPrice = $('heroPrice');
   var heroBookBtn = $('heroBookBtn');
-  var loadingScreen = $('loadingScreen');
   var cursorGlow = $('cursorGlow');
 
   // =============================================
-  // FETCH APARTMENTS
+  // INIT
   // =============================================
   function init() {
     startParticles();
-    // Hide loading ASAP, carousel builds in background
-    setTimeout(hideLoading, 600);
-    loadApartments();
-  }
-
-  function loadApartments() {
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'data/apartments.json', true);
-    xhr.onload = function() {
-      if (xhr.status === 200) {
-        try {
-          apartments = JSON.parse(xhr.responseText);
-          if (apartments.length) {
-            buildCarousel();
-            hideLoading();
-            return;
-          }
-        } catch(e) { console.error('JSON parse error', e); }
-      }
-      hideLoading();
-    };
-    xhr.onerror = hideLoading;
-    xhr.send();
-  }
-
-  function hideLoading() {
-    var el = loadingScreen;
-    if (el && !el.classList.contains('hidden')) {
-      el.classList.add('hidden');
-      setTimeout(function() {
+    apartments = typeof APARTMENTS_DATA !== 'undefined' ? APARTMENTS_DATA : [];
+    buildCarousel();
+    setTimeout(function() {
         var center = document.querySelector('.carousel-card.pos-center .carousel-card-img');
         if (center) {
           center.classList.add('active-zoom');
           setTimeout(function() { center.classList.add('zooming'); }, 100);
         }
       }, 300);
-    }
   }
 
   // =============================================

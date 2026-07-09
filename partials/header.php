@@ -1,4 +1,3 @@
-<?php if (!ob_start('ob_gzhandler')) ob_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -35,13 +34,7 @@
 <!-- Cursor Glow -->
 <div class="cursor-glow" id="cursorGlow"></div>
 
-<!-- Loading Screen -->
-<div class="loading-screen" id="loadingScreen">
-  <div class="loading-content">
-    <div class="loading-logo">ZAURA <span>HOMES</span></div>
-    <div class="loading-bar"><div class="loading-bar-inner"></div></div>
-  </div>
-</div>
+
 
 <!-- Navbar -->
 <header class="navbar" id="navbar">
