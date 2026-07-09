@@ -1,3 +1,4 @@
+<?php header('Cache-Control: public, max-age=0, must-revalidate'); ?>
 <?php $page_title = 'ZAURA Homes — Luxury Serviced Apartments'; ?>
 <?php include 'partials/header.php'; ?>
 
@@ -342,7 +343,7 @@ document.addEventListener('DOMContentLoaded', function() {
       foreach ($faqs as $i => $faq):
       ?>
       <div class="faq-item">
-        <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+        <button class="faq-question">
           <span><?= htmlspecialchars($faq['question']) ?></span>
           <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
