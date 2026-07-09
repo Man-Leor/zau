@@ -1,5 +1,6 @@
 FROM php:8.2-cli
 COPY . /app/
 WORKDIR /app
+RUN chmod +x /app/entrypoint.sh
 EXPOSE 80
-CMD php -S 0.0.0.0:${PORT:-80} -t /app
+CMD ["/app/entrypoint.sh"]
