@@ -1,11 +1,10 @@
 services:
   - type: web
     name: zaura-homes
-    runtime: php
+    runtime: image
     region: oregon
     plan: free
-    buildCommand: true
-    startCommand: php -S 0.0.0.0:$PORT
+    dockerfilePath: ./Dockerfile
     healthCheckPath: /
     envVars:
       - key: APP_ENV
