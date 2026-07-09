@@ -32,10 +32,10 @@
   // FETCH APARTMENTS
   // =============================================
   function init() {
-    loadApartments();
     startParticles();
-    // Fallback: hide loading screen after 4s regardless
-    setTimeout(hideLoading, 4000);
+    // Hide loading ASAP, carousel builds in background
+    setTimeout(hideLoading, 600);
+    loadApartments();
   }
 
   function loadApartments() {
