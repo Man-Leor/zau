@@ -1,5 +1,5 @@
-FROM php:8.2-apache
-COPY . /var/www/html/
-RUN docker-php-ext-install mysqli pdo pdo_mysql && a2enmod rewrite
-RUN chown -R www-data:www-data /var/www/html
+FROM php:8.2-cli
+COPY . /app/
+WORKDIR /app
 EXPOSE 80
+CMD php -S 0.0.0.0:${PORT:-80} -t /app
